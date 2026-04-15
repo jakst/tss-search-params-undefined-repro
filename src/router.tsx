@@ -1,24 +1,35 @@
-import { createRouter as createTanStackRouter } from '@tanstack/solid-router'
-import { routeTree } from './routeTree.gen'
+import { createRouter as createTanStackRouter } from "@tanstack/solid-router"
+import { routeTree } from "./routeTree.gen"
 
-import { getContext } from './integrations/tanstack-query/provider'
+import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
 
 export function getRouter() {
-  const router = createTanStackRouter({
-    routeTree,
+	const queryClient = new QueryClient()
 
-    context: getContext(),
+	const router = createTanStackRouter({
+		routeTree,
 
-    scrollRestoration: true,
-    defaultPreload: 'intent',
-    defaultPreloadStaleTime: 0,
-  })
+		defaultNotFoundComponent: () => "Not found",
+		defaultErrorComponent: (props) => (
+			<div class="border border-red-600 text-red-600">
+				Error: {props.error.message}
+			</div>
+		),
 
-  return router
+		Wrap(props) {
+			return (
+				<QueryClientProvider client={queryClient}>
+					{props.children}
+				</QueryClientProvider>
+			)
+		},
+	})
+
+	return router
 }
 
-declare module '@tanstack/solid-router' {
-  interface Register {
-    router: ReturnType<typeof getRouter>
-  }
+declare module "@tanstack/solid-router" {
+	interface Register {
+		router: ReturnType<typeof getRouter>
+	}
 }

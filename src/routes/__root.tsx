@@ -1,40 +1,36 @@
 import {
-  HeadContent,
-  Outlet,
-  Scripts,
-  createRootRouteWithContext,
-} from '@tanstack/solid-router'
-import { TanStackRouterDevtools } from '@tanstack/solid-router-devtools'
+	HeadContent,
+	Outlet,
+	Scripts,
+	createRootRouteWithContext,
+} from "@tanstack/solid-router"
 
-import { HydrationScript } from 'solid-js/web'
-import { Suspense } from 'solid-js'
+import { Suspense } from "solid-js"
+import { HydrationScript } from "solid-js/web"
 
-import Header from '../components/Header'
-
-import styleCss from '../styles.css?url'
+import styleCss from "../styles.css?url"
 
 export const Route = createRootRouteWithContext()({
-  head: () => ({
-    links: [{ rel: 'stylesheet', href: styleCss }],
-  }),
-  shellComponent: RootComponent,
+	head: () => ({
+		links: [{ rel: "stylesheet", href: styleCss }],
+	}),
+	shellComponent: RootComponent,
 })
 
 function RootComponent() {
-  return (
-    <html>
-      <head>
-        <HydrationScript />
-      </head>
-      <body>
-        <HeadContent />
-        <Suspense>
-          <Header />
-          <Outlet />
-          <TanStackRouterDevtools />
-        </Suspense>
-        <Scripts />
-      </body>
-    </html>
-  )
+	return (
+		<html>
+			<head>
+				<HydrationScript />
+			</head>
+
+			<body>
+				<HeadContent />
+				<Suspense>
+					<Outlet />
+				</Suspense>
+				<Scripts />
+			</body>
+		</html>
+	)
 }
